@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>JPMAP Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LOGIN & SIGNUP -->
+  <div class="container" id="authContainer">
+    <form id="loginForm" class="form">
+      <h1>Welcome to <span>JPMAP</span></h1>
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+      <p>Don’t have an account? <a href="#" id="toSignup">Sign up</a></p>
+    </form>
+
+    <form id="signupForm" class="form hidden">
+      <h1>Create your <span>JPMAP</span> account</h1>
+      <input type="text" id="newUser" placeholder="New Username" required />
+      <input type="password" id="newPass" placeholder="New Password" required />
+      <button type="submit">Sign Up</button>
+      <p>Already have an account? <a href="#" id="toLogin">Login</a></p>
+    </form>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard hidden" id="dashboard">
+    <h1>Welcome to <span>JPMAP</span></h1>
+    <p>Your futuristic control hub is now active.</p>
+    <button id="getStartedBtn">Get Started</button>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div class="home hidden" id="homePage">
+    <nav class="navbar">
+      <div class="nav-left">
+        <div class="hamburger" id="hamburger">☰</div>
+        <h2>JPMAP</h2>
+        <img src="profile.jpg" alt="Avatar" id="navAvatar" class="nav-avatar">
+      </div>
+      <input type="text" placeholder="Search..." id="searchBar" />
+    </nav>
+
+    <!-- SIDE MENU -->
+    <div class="side-menu" id="sideMenu">
+      <button id="closeMenu">✖</button>
+      <h3>Menu</h3>
+      <button id="accountSide">Account</button>
+      <button id="homeSideBtn">Home</button>
+      <button id="settingsSide">Settings</button>
+      <button id="gamesSide">🎮 Games</button>
+      <button id="feedbackSide">📧 Feedback</button>
+      <button id="logoutSide">Logout</button>
+    </div>
+
+    <!-- SCROLLABLE AREA -->
+    <main class="main-content">
+      <section class="intro-section">
+        <h1>Welcome, <span id="displayUser"></span>!</h1>
+        <p>You’ve successfully entered the JPMAP network. Explore your control interface.</p>
+      </section>
+
+      <section class="captives">
+        <div class="card clickable-card" data-feature="mission">
+          <h3>📋 Mission Panel</h3>
+          <p>Track your progress and upcoming assignments here.</p>
+          <button class="card-action-btn">Open Missions</button>
+        </div>
+        <div class="card clickable-card" data-feature="resource">
+          <h3>📚 Resource Hub</h3>
+          <p>Access learning materials, tools, and updates from JPMAP.</p>
+          <button class="card-action-btn">Browse Resources</button>
+        </div>
+        <div class="card clickable-card" data-feature="activity">
+          <h3>📊 Activity Feed</h3>
+          <p>Stay updated on recent operations and communications.</p>
+          <button class="card-action-btn">View Activity</button>
+        </div>
+        <div class="card clickable-card" data-feature="logs">
+          <h3>📝 Log System</h3>
+          <p>See your latest logs and progress updates here.</p>
+          <button class="card-action-btn">View Logs</button>
+        </div>
+        <div class="card clickable-card" data-feature="ai">
+          <h3>🤖 AI Assistant: Avaj</h3>
+          <p>Chat with Avaj, your intelligent JPMAP AI partner.</p>
+          <button class="card-action-btn">Chat with Avaj</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PROFILE PAGE -->
+  <div class="profile hidden" id="profilePage">
+    <button id="profileHomeBtn">← Home</button>
+    <h1>Your Profile</h1>
+    <img src="profile.jpg" alt="Profile Picture" class="profile-pic" id="profilePic" />
+    <p id="profileName">Username: <span id="profileUsername"></span></p>
+    <input type="file" id="avatarInput" accept="image/*" />
+  </div>
+
+  <!-- SETTINGS PAGE -->
+  <div class="settings hidden" id="settingsPage">
+    <button id="settingsHomeBtn">← Home</button>
+    <h1>Settings</h1>
+
+    <div class="setting-item">
+      <label>🌗 Theme Mode:</label>
+      <button id="themeToggle">Toggle Light/Dark Mode</button>
+    </div>
+
+    <div class="setting-item">
+      <label>🎵 Background Music:</label>
+      <button id="musicToggle">Play / Pause</button>
+      <audio id="bgMusic" loop>
+        <source src="Assets/Music/chill.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="setting-item">
+      <label>💡 Accent Color:</label>
+      <input type="color" id="accentPicker" value="#00b4d8">
+    </div>
+
+    <div class="setting-item">
+      <button id="resetSettings">Reset to Default</button>
+    </div>
+  </div>
+
+  <!-- GAMES PAGE -->
+  <div class="games hidden" id="gamesPage">
+    <button id="gamesHomeBtn">← Home</button>
+    <h1>🎮 Game Center</h1>
+    
+    <div class="games-grid">
+      <div class="game-card" data-game="snake">
+        <h3>🐍 Snake Game</h3>
+        <p>Classic snake game - Use arrow keys to play!</p>
+      </div>
+      <div class="game-card" data-game="tic">
+        <h3>⭕ Tic Tac Toe</h3>
+        <p>Challenge yourself in this classic game!</p>
+      </div>
+      <div class="game-card" data-game="memory">
+        <h3>🧠 Memory Game</h3>
+        <p>Test your memory with card matching!</p>
+      </div>
+      <div class="game-card" data-game="quiz">
+        <h3>❓ Quick Quiz</h3>
+        <p>Test your knowledge with fun questions!</p>
+      </div>
+    </div>
+
+    <!-- SNAKE GAME -->
+    <div class="game-container hidden" id="snakeGame">
+      <button class="game-back-btn">← Back</button>
+      <h2>🐍 Snake Game</h2>
+      <div class="game-score">Score: <span id="snakeScore">0</span></div>
+      <canvas id="snakeCanvas" width="400" height="400"></canvas>
+      <p class="game-instructions">Use Arrow Keys to control the snake. Collect food to grow!</p>
+    </div>
+
+    <!-- TIC TAC TOE -->
+    <div class="game-container hidden" id="ticGame">
+      <button class="game-back-btn">← Back</button>
+      <h2>⭕ Tic Tac Toe</h2>
+      <div class="game-status" id="ticStatus">Player X's turn</div>
+      <div class="tic-board" id="ticBoard"></div>
+      <button id="ticReset">Reset Game</button>
+    </div>
+
+    <!-- MEMORY GAME -->
+    <div class="game-container hidden" id="memoryGame">
+      <button class="game-back-btn">← Back</button>
+      <h2>🧠 Memory Game</h2>
+      <div class="game-score">Moves: <span id="memoryMoves">0</span> | Pairs Found: <span id="memoryPairs">0</span></div>
+      <div class="memory-grid" id="memoryGrid"></div>
+    </div>
+
+    <!-- QUIZ GAME -->
+    <div class="game-container hidden" id="quizGame">
+      <button class="game-back-btn">← Back</button>
+      <h2>❓ Quick Quiz</h2>
+      <div class="game-score">Score: <span id="quizScore">0</span>/<span id="quizTotal">0</span></div>
+      <div class="quiz-container" id="quizContainer"></div>
+    </div>
+  </div>
+
+  <!-- FEEDBACK PAGE -->
+  <div class="feedback hidden" id="feedbackPage">
+    <button id="feedbackHomeBtn">← Home</button>
+    <h1>📧 Send Feedback</h1>
+    <form id="feedbackForm" class="feedback-form">
+      <input type="text" id="feedbackName" placeholder="Your Name" required />
+      <input type="email" id="feedbackEmail" placeholder="Your Email (jareedjava223@gmail.com)" value="jareedjava223@gmail.com" required />
+      <textarea id="feedbackMessage" placeholder="Your feedback or suggestions..." rows="6" required></textarea>
+      <button type="submit">Send Feedback</button>
+    </form>
+    <div class="feedback-success hidden" id="feedbackSuccess">
+      <p>✅ Thank you! Your feedback has been submitted.</p>
+    </div>
+  </div>
+
+  <!-- FEATURE MODALS -->
+  <div class="feature-modal hidden" id="featureModal">
+    <div class="modal-content">
+      <button class="modal-close">✖</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- AI ASSISTANT: AVAJ -->
+  <div class="ai-assistant hidden" id="aiAssistant">
+    <div class="ai-container">
+      <button class="ai-close-btn">✖</button>
+      <div class="ai-header">
+        <h2>🤖 Avaj - Your JPMAP AI Assistant</h2>
+        <p class="ai-status">● Online and Ready</p>
+      </div>
+      
+      <div class="ai-chat-container" id="aiChatContainer">
+        <div class="ai-message bot-message">
+          <div class="message-avatar">🤖</div>
+          <div class="message-content">
+            <p>Hello! I'm <strong>Avaj</strong>, the AI of JPMAP created by Jareed G. Java because he was bored! 😄</p>
+            <p>I can help with: <strong>Math</strong> (algebra, geometry, calculations), <strong>Science</strong> (biology, chemistry, physics, space), <strong>History</strong> (wars, presidents, ancient civilizations), <strong>Technology</strong> (programming, computers, AI), <strong>Geography</strong> (countries, capitals, landmarks), <strong>Literature</strong> (Shakespeare, books), <strong>Psychology</strong> (brain, emotions, mental health), <strong>Grammar</strong>, <strong>Study Tips</strong>, and more!</p>
+            <p><strong>Special Features:</strong> 🔍 Typo Recognition | 🧠 Logic & Reasoning | ⚖️ Ethical Guidelines | 👥 Knows Your Friends! | 😄 Interactive & Fun!</p>
+            <p><strong>Created by:</strong> Jareed G. Java (BSBA HRM 1-2) - That's YOU! You built this because you were bored! 😄</p>
+            <p><strong>Your Friend Squad:</strong> Jeric (Kowalski 🧠), John/Froiland (Skipper 👔), Galanza/Laurence (Private 💛), Cedrick/Romulaldez (Rico 💥)</p>
+            <p><strong>Tip:</strong> Say "I'm [your name]" and I'll remember it! Or ask me to tell a joke! 😄</p>
+            <p class="quick-questions">Quick questions:</p>
+            <div class="quick-questions-grid">
+              <button class="quick-question-btn" data-q="who is the creator">Who created JPMAP?</button>
+              <button class="quick-question-btn" data-q="what is pythagorean theorem">Pythagorean Theorem</button>
+              <button class="quick-question-btn" data-q="what is photosynthesis">What is Photosynthesis?</button>
+              <button class="quick-question-btn" data-q="who is shakespeare">Who is Shakespeare?</button>
+              <button class="quick-question-btn" data-q="fun fact">Tell me a fun fact!</button>
+              <button class="quick-question-btn" data-q="study tips">Give me study tips</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="ai-input-container">
+        <input type="text" id="aiInput" placeholder="Ask Avaj anything about JPMAP or this website..." autocomplete="off" />
+        <button type="button" id="aiSendBtn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
